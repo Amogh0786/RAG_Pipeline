@@ -4,23 +4,24 @@ from dotenv import load_dotenv
 # 1. Load Environment Variables (API Keys)
 load_dotenv()
 
-# Check for API Keys. We default to OpenAI for this example.
-if not os.environ.get("OPENAI_API_KEY"):
-    print("WARNING: OPENAI_API_KEY not found in environment variables.")
-    print("Please create a .env file and add your OPENAI_API_KEY=your_key_here")
+# Check for API Keys. We are using Google Gemini.
+if not os.environ.get("GOOGLE_API_KEY"):
+    print("WARNING: GOOGLE_API_KEY not found in environment variables.")
+    print("Please create a .env file and add your GOOGLE_API_KEY=your_key_here")
+    print("You can get one from Google AI Studio: https://aistudio.google.com/app/apikey")
     exit(1)
 
 from langchain_community.document_loaders import DirectoryLoader, TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.chains import create_retrieval_chain
 from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain_core.prompts import ChatPromptTemplate
 
 def main():
-    print("Starting RAG Pipeline...")
+    print("Starting RAG Pipeline with Google Gemini...")
 
     # 2. Load Documents
     print("Loading documents from ./data folder...")
@@ -49,8 +50,8 @@ def main():
     retriever = vectorstore.as_retriever(search_kwargs={"k": 3}) # Get top 3 chunks
 
     # 6. Set up the LLM and Chain
-    print("Setting up the LLM and Retrieval Chain...")
-    llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0) 
+    print("Setting up the Gemini LLM and Retrieval Chain...")
+    llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash", temperature=0) 
     
     # Define how the LLM should answer
     system_prompt = (
