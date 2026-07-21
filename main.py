@@ -51,7 +51,7 @@ def main():
 
     # 6. Set up the LLM and Chain
     print("Setting up the Gemini LLM and Retrieval Chain...")
-    llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash", temperature=0) 
+    llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0) 
     
     # Define how the LLM should answer
     system_prompt = (
