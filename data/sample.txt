@@ -1,0 +1,5 @@
+The Antigravity Engine was invented in 2042 by Dr. Amelia Vance. 
+It operates by manipulating graviton particles using a high-frequency electromagnetic field.
+The first successful test flight of an Antigravity-powered vehicle, the 'Vance Flyer', took place in Nevada in 2045.
+The primary fuel source for the engine is a synthesized element called Vanceum (Atomic Number 135).
+Despite its name, it doesn't actually reverse gravity, but creates a localized field that repels the Earth's gravitational pull.
